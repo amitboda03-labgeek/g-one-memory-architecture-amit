@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# Gem5 v24.1's SCons probe treats macOS's "-framework CoreFoundation"
+# output as a list of libraries. Return only the flags Gem5 needs for the
+# embedded Python interpreter.
+
+PYTHON_PREFIX="/opt/homebrew/opt/python@3.12/Frameworks/Python.framework/Versions/3.12"
+
+case " $* " in
+  *" --embed "*)
+    printf '%s\n' "-L${PYTHON_PREFIX}/lib/python3.12/config-3.12-darwin -lpython3.12 -ldl -I${PYTHON_PREFIX}/include/python3.12"
+    ;;
+  *)
+    printf '%s\n' "-L${PYTHON_PREFIX}/lib/python3.12/config-3.12-darwin -I${PYTHON_PREFIX}/include/python3.12"
+    ;;
+esac
