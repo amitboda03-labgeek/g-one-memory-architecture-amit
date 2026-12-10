@@ -80,3 +80,7 @@ The naive 16 x 16 matrix multiplication passes when it records 8,192 reads,
 The next recorded kernel is a 16 x 16 heat-spreading update. It uses a
 double-buffered five-point stencil, records 1,040 reads and 256 writes, and
 compares its output with a NumPy reference.
+
+The following recorded kernel checks two touching circular objects. It reads
+their positions and radii, writes one contact flag, and records 6 reads and
+1 write. Its output is also checked against a reference calculation.

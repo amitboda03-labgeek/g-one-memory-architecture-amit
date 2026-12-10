@@ -1,0 +1,8 @@
+step,task,core,operation,address,bytes
+0,two_objects_touching,0,read,24576,4
+0,two_objects_touching,0,read,24580,4
+0,two_objects_touching,0,read,24584,4
+0,two_objects_touching,0,read,24588,4
+0,two_objects_touching,0,read,24592,4
+0,two_objects_touching,0,read,24596,4
+1,two_objects_touching,0,write,28672,4

@@ -66,6 +66,31 @@ The generated record is:
 memory/results/heat_spreading.csv
 ```
 
+## Next recorded kernel: two objects touching
+
+The contact test stores two circular objects as `x`, `y` and `radius`
+float32 values. Object A is at `(0, 0)` with radius `1`, and object B is at
+`(2, 0)` with radius `1`, so they touch exactly. The kernel reads both object
+states, checks whether the centre distance is less than or equal to the sum
+of the radii, and writes one int32 contact flag.
+
+Run it with:
+
+```bash
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.kernels.two_objects_touching
+```
+
+The trace contains 6 reads and 1 write, for 28 total bytes moved. This is a
+contact-detection test only; collision response and movement are not included
+yet.
+
+The generated record is:
+
+```text
+memory/results/two_objects_touching.csv
+```
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.
