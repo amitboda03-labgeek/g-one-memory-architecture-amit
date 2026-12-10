@@ -76,3 +76,7 @@ python3 -m memory.kernels.matmul_16x16
 The naive 16 x 16 matrix multiplication passes when it records 8,192 reads,
 256 writes, and produces the same result as NumPy. This output is labelled
 `[calculated]`; it is not an FPGA measurement yet.
+
+The next recorded kernel is a 16 x 16 heat-spreading update. It uses a
+double-buffered five-point stencil, records 1,040 reads and 256 writes, and
+compares its output with a NumPy reference.

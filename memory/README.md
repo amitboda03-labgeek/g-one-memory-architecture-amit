@@ -43,6 +43,29 @@ The generated record is:
 memory/results/matmul_16x16.csv
 ```
 
+## Next recorded kernel: heat spreading
+
+The heat test uses a 16 x 16 grid with one hot centre cell. It performs one
+double-buffered update. Boundary cells are copied to the next buffer and
+interior cells use a five-point stencil: centre, north, south, west and east.
+
+Run it with:
+
+```bash
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.kernels.heat_spreading
+```
+
+The trace contains 60 boundary reads, 980 stencil reads and 256 writes. The
+total is 1040 reads, 256 writes and 5184 bytes moved. The output is compared
+with a NumPy reference and labelled `[calculated]` when it passes.
+
+The generated record is:
+
+```text
+memory/results/heat_spreading.csv
+```
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.
