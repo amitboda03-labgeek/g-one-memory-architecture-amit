@@ -59,3 +59,20 @@ $GEM5_ROOT/build/X86/gem5.opt -d gem5_out/attention-hbm \
 
 Keep the profile, number of cores, request size and duration fixed when
 comparing two memory designs. Change only the memory design parameter first.
+
+## Phase 2.1: calculated memory records
+
+The Gem5 experiments above are the first `[simulated]` baseline. They use
+selected traffic patterns. The `memory/` directory records accesses from
+actual test kernels before choosing bank count, memory size or architecture.
+
+Run the first recorder pass:
+
+```sh
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.kernels.matmul_16x16
+```
+
+The naive 16 x 16 matrix multiplication passes when it records 8,192 reads,
+256 writes, and produces the same result as NumPy. This output is labelled
+`[calculated]`; it is not an FPGA measurement yet.
