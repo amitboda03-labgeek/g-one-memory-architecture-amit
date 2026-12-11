@@ -84,3 +84,6 @@ compares its output with a NumPy reference.
 The following recorded kernel checks two touching circular objects. It reads
 their positions and radii, writes one contact flag, and records 6 reads and
 1 write. Its output is also checked against a reference calculation.
+
+The next recorded kernel is a direct 32-point Fourier transform. It records
+2,048 reads and 32 writes, and compares its complex output with NumPy.

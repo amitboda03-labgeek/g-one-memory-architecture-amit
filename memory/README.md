@@ -91,6 +91,31 @@ The generated record is:
 memory/results/two_objects_touching.csv
 ```
 
+## Next recorded kernel: 32-point Fourier transform
+
+The Fourier test uses a direct 32-point DFT. Each complex value is stored as
+`complex64`, which takes 8 bytes. For every one of the 32 output frequencies,
+the kernel reads all 32 input values and the matching 32 roots of unity, then
+writes one output value.
+
+Run it with:
+
+```bash
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.kernels.fourier_32_point
+```
+
+The trace contains 2048 reads and 32 writes, for 16640 total bytes moved.
+The result is compared with `numpy.fft.fft` and labelled `[calculated]` when
+it passes. This is a direct DFT first; an optimized FFT can be added later if
+the G-One implementation requires that access pattern.
+
+The generated record is:
+
+```text
+memory/results/fourier_32_point.csv
+```
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.
