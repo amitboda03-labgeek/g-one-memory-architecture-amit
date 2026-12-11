@@ -87,3 +87,7 @@ their positions and radii, writes one contact flag, and records 6 reads and
 
 The next recorded kernel is a direct 32-point Fourier transform. It records
 2,048 reads and 32 writes, and compares its complex output with NumPy.
+
+The following recorded kernel is one Runge-Kutta spring step. It records the
+state, spring parameters, intermediate scratch stages and final state, with
+19 reads and 10 writes checked against an analytical reference.

@@ -116,6 +116,30 @@ The generated record is:
 memory/results/fourier_32_point.csv
 ```
 
+## Next recorded kernel: Runge-Kutta spring calculation
+
+The spring test uses one one-dimensional mass-spring system. Its state is
+position and velocity. One classical RK4 step is calculated using stiffness,
+mass and time-step parameters. The four intermediate RK4 stages are stored in
+a recorded scratch buffer so their reads and writes appear in the trace.
+
+Run it with:
+
+```bash
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.kernels.runge_kutta_spring
+```
+
+The trace contains 19 reads and 10 writes, for 116 total bytes moved. The
+result is compared with the analytical NumPy reference for the spring and is
+labelled `[calculated]` when it passes.
+
+The generated record is:
+
+```text
+memory/results/runge_kutta_spring.csv
+```
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.
