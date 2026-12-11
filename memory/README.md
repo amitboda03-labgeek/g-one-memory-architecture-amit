@@ -140,6 +140,30 @@ The generated record is:
 memory/results/runge_kutta_spring.csv
 ```
 
+## Next recorded kernel: random sampling for pi
+
+The pi test uses 1024 repeatable random `(x, y)` samples. For each sample,
+the kernel reads `x` and `y`, checks whether the point is inside the unit
+circle, and keeps the count locally. At the end it writes one float32 estimate
+of pi. The random input is generated before the recorded kernel starts.
+
+Run it with:
+
+```bash
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.kernels.random_sampling_pi
+```
+
+The trace contains 2048 reads and 1 write, for 8196 total bytes moved. The
+estimate is compared with the NumPy reference and labelled `[calculated]`
+when it passes.
+
+The generated record is:
+
+```text
+memory/results/random_sampling_pi.csv
+```
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.

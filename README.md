@@ -91,3 +91,6 @@ The next recorded kernel is a direct 32-point Fourier transform. It records
 The following recorded kernel is one Runge-Kutta spring step. It records the
 state, spring parameters, intermediate scratch stages and final state, with
 19 reads and 10 writes checked against an analytical reference.
+
+The final listed kernel estimates pi from 1,024 repeatable random samples. It
+records 2,048 reads and 1 write, and checks the estimate against NumPy.
