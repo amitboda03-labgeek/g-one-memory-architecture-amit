@@ -99,3 +99,6 @@ The six traces are analyzed by `memory/tools/analyze.py`. The report calculates
 bytes per logical step, working-set size, bandwidth at an explicit assumed
 step rate, and simple bank-conflict and stall estimates for 8, 16 and 32
 banks. These results are `[calculated]`, not FPGA measurements.
+
+The detailed report from the Fourier test onward is in
+`memory/PHASE_2_FROM_FOURIER_REPORT.md`.
