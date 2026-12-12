@@ -13,7 +13,7 @@ from memory.tools.recorder import MemoryRecorder, RecordedArray
 SAMPLES = 1024
 TASK = "random_sampling_pi"
 SAMPLES_BASE_ADDRESS = 0xC000
-RESULT_BASE_ADDRESS = 0xD000
+RESULT_BASE_ADDRESS = 0xE000
 
 
 def make_samples() -> np.ndarray:

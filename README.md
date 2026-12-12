@@ -94,3 +94,8 @@ state, spring parameters, intermediate scratch stages and final state, with
 
 The final listed kernel estimates pi from 1,024 repeatable random samples. It
 records 2,048 reads and 1 write, and checks the estimate against NumPy.
+
+The six traces are analyzed by `memory/tools/analyze.py`. The report calculates
+bytes per logical step, working-set size, bandwidth at an explicit assumed
+step rate, and simple bank-conflict and stall estimates for 8, 16 and 32
+banks. These results are `[calculated]`, not FPGA measurements.

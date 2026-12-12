@@ -19,6 +19,7 @@ class RandomSamplingPiTest(unittest.TestCase):
         self.assertEqual(recorder.count(WRITE), 1)
         self.assertEqual(recorder.bytes_moved(READ), 2048 * 4)
         self.assertEqual(recorder.bytes_moved(WRITE), 4)
+        self.assertEqual(recorder.records[-1].address, 0xE000)
         np.testing.assert_array_equal(estimate, reference)
 
 

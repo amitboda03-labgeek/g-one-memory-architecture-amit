@@ -2047,4 +2047,4 @@ step,task,core,operation,address,bytes
 1022,random_sampling_pi,0,read,57332,4
 1023,random_sampling_pi,0,read,57336,4
 1023,random_sampling_pi,0,read,57340,4
-1024,random_sampling_pi,0,write,53248,4
+1024,random_sampling_pi,0,write,57344,4

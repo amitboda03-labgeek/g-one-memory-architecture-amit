@@ -164,6 +164,30 @@ The generated record is:
 memory/results/random_sampling_pi.csv
 ```
 
+## Analysis of all recorded kernels
+
+The listed kernel records are now complete. The analysis tool reads every
+kernel CSV and calculates bytes per logical step, working-set size, required
+bandwidth at an assumed step rate, bank collisions and estimated excess stall
+cycles for 8, 16 and 32 banks.
+
+Run it with:
+
+```bash
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.tools.analyze
+```
+
+The report is written to:
+
+```text
+memory/results/memory_analysis.csv
+```
+
+The first report assumes 1,000,000 logical steps per second and 4-byte bank
+word granularity. These are explicit modelling assumptions and can be changed
+on the command line. The results are `[calculated]`, not FPGA measurements.
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.
