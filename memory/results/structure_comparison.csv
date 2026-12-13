@@ -1,0 +1,13 @@
+task,structure,status,core_count,scratchpad_bytes,trace_accesses,trace_bytes,trace_working_set_bytes,local_accesses,external_requests,external_read_bytes,external_write_bytes,external_bytes,traffic_reduction_percent
+fourier_32_point,register_only,fits,1,0,2080,16640,768,0,2080,16384,256,16640,0.0
+fourier_32_point,scratchpad,fits,1,16384,2080,16640,768,2080,3,512,256,768,95.38461538461537
+heat_spreading,register_only,fits,1,0,1296,5184,2048,0,1296,4160,1024,5184,0.0
+heat_spreading,scratchpad,fits,1,16384,1296,5184,2048,1296,2,1024,1024,2048,60.49382716049383
+matmul_16x16,register_only,fits,1,0,8448,33792,3072,0,8448,32768,1024,33792,0.0
+matmul_16x16,scratchpad,fits,1,16384,8448,33792,3072,8448,3,2048,1024,3072,90.9090909090909
+random_sampling_pi,register_only,fits,1,0,2049,8196,8196,0,2049,8192,4,8196,0.0
+random_sampling_pi,scratchpad,fits,1,16384,2049,8196,8196,2049,2,8192,4,8196,0.0
+runge_kutta_spring,register_only,fits,1,0,29,116,60,0,29,76,40,116,0.0
+runge_kutta_spring,scratchpad,fits,1,16384,29,116,60,29,5,52,40,92,20.68965517241379
+two_objects_touching,register_only,fits,1,0,7,28,28,0,7,24,4,28,0.0
+two_objects_touching,scratchpad,fits,1,16384,7,28,28,7,2,24,4,28,0.0

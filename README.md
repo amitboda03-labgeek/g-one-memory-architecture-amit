@@ -102,3 +102,7 @@ banks. These results are `[calculated]`, not FPGA measurements.
 
 The detailed report from the Fourier test onward is in
 `memory/PHASE_2_FROM_FOURIER_REPORT.md`.
+
+The first memory-structure comparison is now available in
+`memory/STRUCTURES.md`. It compares a register-only baseline with a per-core
+scratchpad using the same recorded traces.

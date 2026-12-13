@@ -188,6 +188,31 @@ The first report assumes 1,000,000 logical steps per second and 4-byte bank
 word granularity. These are explicit modelling assumptions and can be changed
 on the command line. The results are `[calculated]`, not FPGA measurements.
 
+## First memory structure comparison
+
+The next comparison starts with the two structures requested by the team:
+
+```text
+register-only baseline
+per-core scratchpad
+```
+
+Run it with:
+
+```bash
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.tools.structures
+```
+
+The result is written to:
+
+```text
+memory/results/structure_comparison.csv
+```
+
+The model uses a 16 KiB scratchpad per core by default. This is only a traffic
+comparison. Caches, AXI, TL-UL and FPGA RTL come after this baseline.
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.
