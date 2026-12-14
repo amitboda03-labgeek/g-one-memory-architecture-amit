@@ -110,3 +110,7 @@ scratchpad using the same recorded traces.
 The first cycle-level scratchpad replay is also available in
 `memory/tools/cycle_simulator.py`. It keeps 16 KiB per core, uses four 32-bit
 banks, and reports waiting caused by same-bank requests.
+
+The bank/core sweep is available in `memory/tools/sweep.py`. It tests 1, 2, 4,
+8, 16 and 32 banks with 1, 2, 4 and 8 synchronized cores while keeping 16
+KiB per core.

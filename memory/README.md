@@ -226,6 +226,20 @@ Its report is written to:
 memory/results/cycle_scratchpad.csv
 ```
 
+To test multiple bank counts and synchronized core counts while keeping 16 KiB
+per core:
+
+```bash
+python3 -m memory.tools.sweep
+```
+
+The default sweep tests 1, 2, 4, 8, 16 and 32 banks with 1, 2, 4 and 8
+cores. The result is written to:
+
+```text
+memory/results/bank_core_sweep.csv
+```
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.
