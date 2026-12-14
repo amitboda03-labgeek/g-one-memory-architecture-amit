@@ -240,6 +240,20 @@ cores. The result is written to:
 memory/results/bank_core_sweep.csv
 ```
 
+The shared external-memory Version 1 model is now also available. It keeps 16
+KiB per core, gives every core private banks, and makes all cores share one
+external-memory service during preload and write-back:
+
+```bash
+python3 -m memory.tools.shared_memory_simulator
+```
+
+The report is written to:
+
+```text
+memory/results/shared_memory_cores.csv
+```
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.

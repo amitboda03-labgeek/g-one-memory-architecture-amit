@@ -114,3 +114,7 @@ banks, and reports waiting caused by same-bank requests.
 The bank/core sweep is available in `memory/tools/sweep.py`. It tests 1, 2, 4,
 8, 16 and 32 banks with 1, 2, 4 and 8 synchronized cores while keeping 16
 KiB per core.
+
+The shared external-memory Version 1 model is in
+`memory/tools/shared_memory_simulator.py`. It keeps 16 KiB per core and makes
+the cores share one external-memory service during preload and write-back.
