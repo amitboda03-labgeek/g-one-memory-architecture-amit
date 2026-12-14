@@ -254,6 +254,34 @@ The report is written to:
 memory/results/shared_memory_cores.csv
 ```
 
-The next kernels will use the same record format. After their records exist,
-we can calculate working-set size, bytes per step, bandwidth, bank collisions
-and estimated stall cycles for 8, 16 and 32 banks.
+## Per-core L1 cache comparison
+
+The next model follows the implementation plan: each core has a private L1
+instruction cache and a private L1 data cache, while all cores use one shared
+external memory service. The default total L1 capacity is 16 KiB per core,
+split into 8 KiB instruction and 8 KiB data caches. The same six recorded
+traces are replayed with direct-mapped, 2-way and 4-way caches.
+
+Run it with:
+
+```bash
+python3 -m memory.tools.cache_simulator
+```
+
+The report is written to:
+
+```text
+memory/results/l1_cache_comparison.csv
+```
+
+The current kernel traces record data only. The cache model therefore adds a
+small synthetic instruction stream so the instruction-cache path can be
+exercised. Instruction-cache results are assumptions until real instruction
+traces exist. The model has no prefetching, coherence, AXI, TL-UL or FPGA RTL
+yet; it is the `[calculated]` comparison before those implementation choices.
+
+The cache design and report columns are described in:
+
+```text
+memory/CACHES.md
+```

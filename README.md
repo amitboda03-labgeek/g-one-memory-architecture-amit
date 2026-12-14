@@ -118,3 +118,12 @@ KiB per core.
 The shared external-memory Version 1 model is in
 `memory/tools/shared_memory_simulator.py`. It keeps 16 KiB per core and makes
 the cores share one external-memory service during preload and write-back.
+
+The per-core L1 cache comparison is now in
+`memory/tools/cache_simulator.py`. It replays the same six recorded traces
+through private 8 KiB instruction and 8 KiB data caches for each core, using
+direct-mapped, 2-way and 4-way associativity. The current kernel traces do
+not contain instruction addresses, so the instruction-cache stream is
+explicitly synthetic until real instruction traces are available. The report
+is written to `memory/results/l1_cache_comparison.csv`, with the design and
+metric definitions in `memory/CACHES.md`.
