@@ -213,6 +213,19 @@ memory/results/structure_comparison.csv
 The model uses a 16 KiB scratchpad per core by default. This is only a traffic
 comparison. Caches, AXI, TL-UL and FPGA RTL come after this baseline.
 
+The next cycle-level replay keeps the same 16 KiB per-core setting and models
+four 32-bit banks. Run it with:
+
+```bash
+python3 -m memory.tools.cycle_simulator
+```
+
+Its report is written to:
+
+```text
+memory/results/cycle_scratchpad.csv
+```
+
 The next kernels will use the same record format. After their records exist,
 we can calculate working-set size, bytes per step, bandwidth, bank collisions
 and estimated stall cycles for 8, 16 and 32 banks.

@@ -58,3 +58,26 @@ status and estimated traffic reduction for every recorded kernel.
 The scratchpad result is a preload-and-drain model. It is a lower-level traffic
 estimate, not a cycle-accurate performance result. The next version needs a
 real data-movement schedule and then a bus model.
+
+## Cycle-level scratchpad replay
+
+The next model is now available:
+
+```bash
+python3 -m unittest discover -s memory/tests -p 'test_*.py' -v
+python3 -m memory.tools.cycle_simulator
+```
+
+It keeps a 16 KiB scratchpad for every core and uses four 32-bit banks by
+default. A request arrives at its recorder step. Each bank serves one request
+per cycle. Two requests to the same bank are serialized; requests to different
+banks can run in parallel.
+
+The report is written to:
+
+```text
+memory/results/cycle_scratchpad.csv
+```
+
+This is still a Python model. It does not yet implement a real crossbar,
+round-robin hardware arbiter, DMA, AXI, TL-UL or SystemVerilog.

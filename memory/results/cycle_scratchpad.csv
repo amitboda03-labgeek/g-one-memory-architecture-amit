@@ -1,0 +1,7 @@
+task,status,core_count,scratchpad_bytes,bank_count,bank_word_bytes,request_latency_cycles,requests,working_set_bytes,logical_steps,ideal_completion_cycle,completion_cycle,total_wait_cycles,stalled_requests,conflict_steps,collision_pairs,max_same_step_requests
+fourier_32_point,fits,1,16384,4,4,1,2080,768,1056,1056,1296,161048,1567,768,768,2
+heat_spreading,fits,1,16384,4,4,1,1296,2048,512,512,514,1500,809,196,588,3
+matmul_16x16,fits,1,16384,4,4,1,8448,3072,4352,4352,4356,11967,5055,1024,1024,2
+random_sampling_pi,fits,1,16384,4,4,1,2049,8196,1025,1025,1025,0,0,0,0,1
+runge_kutta_spring,fits,1,16384,4,4,1,29,60,10,10,11,12,12,2,6,2
+two_objects_touching,fits,1,16384,4,4,1,7,28,2,2,3,3,3,1,2,2

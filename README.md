@@ -106,3 +106,7 @@ The detailed report from the Fourier test onward is in
 The first memory-structure comparison is now available in
 `memory/STRUCTURES.md`. It compares a register-only baseline with a per-core
 scratchpad using the same recorded traces.
+
+The first cycle-level scratchpad replay is also available in
+`memory/tools/cycle_simulator.py`. It keeps 16 KiB per core, uses four 32-bit
+banks, and reports waiting caused by same-bank requests.
